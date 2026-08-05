@@ -5,6 +5,22 @@ Loads persisted datasets and signals from repository storage and coordinates pre
 of headline Market Sentiment Index (MSI), stock rankings, trending keywords, charts, and live feed.
 """
 
+import sys
+from pathlib import Path
+
+# Fix module shadowing: ensure repository root is at sys.path[0] and remove local dashboard script directory
+# to prevent 'app.py' from shadowing the root 'app' package when launched directly via Streamlit.
+_repo_root = str(Path(__file__).resolve().parent.parent.parent)
+_local_dir = str(Path(__file__).resolve().parent)
+
+if _repo_root not in sys.path:
+    sys.path.insert(0, _repo_root)
+
+sys.path = [p for p in sys.path if p not in (_local_dir, "")]
+
+if "app" in sys.modules and not hasattr(sys.modules["app"], "__path__"):
+    del sys.modules["app"]
+
 import streamlit as st
 import pandas as pd
 
