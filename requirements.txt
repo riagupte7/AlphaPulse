@@ -1,0 +1,30 @@
+# Core Data Processing & AI Pipeline
+pandas
+numpy
+scikit-learn
+pyarrow
+beautifulsoup4
+lxml
+wordcloud
+
+# Scraping & Web Automation
+selenium
+webdriver-manager
+
+# Dashboard & Visualization
+streamlit
+plotly
+
+# Configuration & Utilities
+python-dotenv
+pydantic
+tqdm
+
+# Code Quality & Testing (Dev Dependencies)
+pytest
+pytest-cov
+pytest-mock
+mypy
+black
+ruff
+flake8
