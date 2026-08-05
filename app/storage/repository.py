@@ -7,7 +7,7 @@ while maintaining separation from low-level Parquet handler mechanics.
 
 from pathlib import Path
 import pandas as pd
-from typing import Optional, List, Dict, Any
+from typing import List, Dict, Any
 
 from app.storage.parquet_handler import write_parquet_atomic, read_parquet_dataset
 from app.utils.config import get_config

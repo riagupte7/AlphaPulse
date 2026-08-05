@@ -55,3 +55,13 @@ Single-node asynchronous multi-process runtime environment with local file/Parqu
 - Containerize discrete architectural strata into distinct Docker microservice images (`alphapulse-scraper:latest`, `alphapulse-processor:latest`, `alphapulse-dashboard:latest`).
 - Configure **Kubernetes (K8s) Helm Charts** implementing automated Pod horizontal autoscaling triggered by incoming social media volume spikes during market opens or macro announcements.
 - Upgrade storage layer configurations to interface seamlessly with enterprise data lakes (AWS S3 Parquet tables paired with AWS Athena or Snowflake analytical query interfaces).
+
+---
+
+## 6. Automated Quality Assurance & Continuous Testing (Pytest Suite)
+
+### Current Architecture:
+Pre-configured testing runner options in `pyproject.toml` with module-level testing scaffolding stubs in `tests/conftest.py`.
+### Future Vision:
+- Implement full-coverage unit test suites covering regex string cleansing, ticker normalization, and domain lexicon negation lookback calculations.
+- Add automated regression CI/CD validation pipelines to verify atomic Parquet file staging and Streamlit UI schema compatibility before deployment.

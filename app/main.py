@@ -8,6 +8,7 @@ No continuously running daemon or unnecessary threading overhead.
 """
 
 import sys
+import time
 import subprocess
 import pandas as pd
 from pathlib import Path
@@ -31,6 +32,7 @@ def run_intelligence_pipeline() -> None:
     Execute complete single-run quantitative intelligence pipeline across target Indian equities.
     """
     setup_logger()
+    start_time = time.perf_counter()
     logger.info("=" * 70)
     logger.info("STARTING ALPHAPULSE SINGLE-RUN QUANTITATIVE INTELLIGENCE PIPELINE")
     logger.info("=" * 70)
@@ -71,8 +73,13 @@ def run_intelligence_pipeline() -> None:
     save_data(scored_df, category="processed", filename="latest_data.parquet")
     save_signals(signals, filename="latest_signals.parquet")
     
+    elapsed_time = time.perf_counter() - start_time
+    total_records = len(scored_df) if not scored_df.empty else 0
+    throughput = (total_records / elapsed_time) if elapsed_time > 0 else 0.0
+    
     logger.info("=" * 70)
-    logger.info("PIPELINE EXECUTION COMPLETED SUCCESSFULLY. LAUNCHING ANALYTICS DASHBOARD...")
+    logger.info("PIPELINE COMPLETED in %.2f seconds | Processed %d records (%.1f rows/sec)", elapsed_time, total_records, throughput)
+    logger.info("LAUNCHING ANALYTICS DASHBOARD...")
     logger.info("=" * 70)
 
 

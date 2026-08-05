@@ -79,11 +79,20 @@ def main():
             
         st.caption("AlphaPulse Quantitative Engineering Platform v0.2.0")
         
+    if df.empty:
+        st.warning(
+            "⚠️ **Repository Warehouse Currently Unpopulated**\n\n"
+            "No analytical Parquet datasets were found in repository storage. To harvest live market discussions, execute the quant pipeline from your terminal:\n\n"
+            "```bash\npython -m app.main\n```\n"
+            "Once completed, click **Reload Repository Data** in the analytics sidebar."
+        )
+        return
+
     signals = get_cached_signals()
-    filtered_df = df.copy() if not df.empty else pd.DataFrame()
+    filtered_df = df.copy()
     filtered_signals = signals
     
-    if selected_query != "All Target Queries" and not df.empty:
+    if selected_query != "All Target Queries":
         filtered_df = df[df["query"] == selected_query].reset_index(drop=True)
         filtered_signals = [sig for sig in signals if sig.get("ticker") == selected_query]
         

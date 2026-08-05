@@ -13,7 +13,7 @@ from collections import Counter
 
 def render_header() -> None:
     """Render premium top platform header banner with status indication."""
-    st.markdown("""
+    st.html("""
         <div style="background: linear-gradient(90deg, #1E2229 0%, #1A365D 100%); 
                     padding: 1.5rem; border-radius: 10px; border-left: 5px solid #00BFA5; 
                     margin-bottom: 1.5rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.3);">
@@ -27,7 +27,7 @@ def render_header() -> None:
                              font-weight: bold;">● LIVE SYSTEM ONLINE</span>
             </p>
         </div>
-    """, unsafe_allow_html=True)
+    """)
 
 
 def render_market_sentiment_index_widget(msi_data: Dict[str, Any]) -> None:
@@ -95,7 +95,7 @@ def render_market_sentiment_index_widget(msi_data: Dict[str, Any]) -> None:
             </div>
         </div>
     """
-    st.markdown(widget_html, unsafe_allow_html=True)
+    st.html(widget_html)
 
 
 def render_stock_rankings(stock_analytics: Dict[str, Any]) -> None:
@@ -116,12 +116,12 @@ def render_stock_rankings(stock_analytics: Dict[str, Any]) -> None:
     col1, col2 = st.columns(2)
     
     with col1:
-        st.markdown("<h4 style='color: #34D399; margin-bottom: 0.5rem;'>🚀 Top Bullish Stocks</h4>", unsafe_allow_html=True)
+        st.html("<h4 style='color: #34D399; margin-bottom: 0.5rem;'>🚀 Top Bullish Stocks</h4>")
         if not top_bullish:
             st.info("No strongly bullish equities identified in active timeframe.")
         else:
             for s in top_bullish:
-                st.markdown(f"""
+                st.html(f"""
                     <div style="background: #1E2229; border: 1px solid #064E3B; border-left: 4px solid #00E676; 
                                 border-radius: 6px; padding: 0.75rem; margin-bottom: 0.6rem; display: flex; 
                                 justify-content: space-between; align-items: center;">
@@ -138,15 +138,15 @@ def render_stock_rankings(stock_analytics: Dict[str, Any]) -> None:
                             </div>
                         </div>
                     </div>
-                """, unsafe_allow_html=True)
+                """)
                 
     with col2:
-        st.markdown("<h4 style='color: #F43F5E; margin-bottom: 0.5rem;'>🐻 Top Bearish Stocks</h4>", unsafe_allow_html=True)
+        st.html("<h4 style='color: #F43F5E; margin-bottom: 0.5rem;'>🐻 Top Bearish Stocks</h4>")
         if not top_bearish:
             st.info("No strongly bearish equities identified in active timeframe.")
         else:
             for s in top_bearish:
-                st.markdown(f"""
+                st.html(f"""
                     <div style="background: #1E2229; border: 1px solid #4C0519; border-left: 4px solid #FF1744; 
                                 border-radius: 6px; padding: 0.75rem; margin-bottom: 0.6rem; display: flex; 
                                 justify-content: space-between; align-items: center;">
@@ -163,7 +163,7 @@ def render_stock_rankings(stock_analytics: Dict[str, Any]) -> None:
                             </div>
                         </div>
                     </div>
-                """, unsafe_allow_html=True)
+                """)
                 
     with st.expander("📋 View Full Ticker Sentiment Table", expanded=False):
         df_stocks = pd.DataFrame(stock_table)
@@ -241,7 +241,7 @@ def render_kpi_cards(signals: List[Dict[str, Any]]) -> None:
                     </div>
                 </div>
             """
-            st.markdown(card_html, unsafe_allow_html=True)
+            st.html(card_html)
 
 
 def render_trending_keywords(df: pd.DataFrame, top_n: int = 15) -> None:
@@ -272,7 +272,7 @@ def render_trending_keywords(df: pd.DataFrame, top_n: int = 15) -> None:
             f"color: #38BDF8; padding: 5px 12px; border-radius: 20px; margin: 4px; font-size: 0.9rem; "
             f"font-weight: 500;'>🏷️ {word} <small style='color: #9CA3AF;'>({freq})</small></span>"
         )
-    st.markdown(f"<div style='margin-bottom: 1.5rem;'>{' '.join(tag_html_list)}</div>", unsafe_allow_html=True)
+    st.html(f"<div style='margin-bottom: 1.5rem;'>{' '.join(tag_html_list)}</div>")
 
 
 def render_data_table(df: pd.DataFrame) -> None:

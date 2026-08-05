@@ -7,7 +7,7 @@ using simple dictionary structures and clean functional interfaces.
 
 import os
 from pathlib import Path
-from typing import Dict, List, Any
+from typing import Dict, Any
 
 # Base root directory of the project
 ROOT_DIR = Path(__file__).resolve().parent.parent.parent
@@ -26,9 +26,11 @@ CONFIG: Dict[str, Any] = {
     ],
     "SCRAPING": {
         "HEADLESS_BROWSER": True,
-        "MAX_ITEMS_PER_QUERY": 30,
-        "SCROLL_ATTEMPTS": 3,
-        "SCROLL_PAUSE_TIME": 2.0,
+        "MAX_ITEMS_PER_QUERY": 500,  # 500 * 6 queries = 3000 capacity to easily exceed minimum
+        "TOTAL_TARGET_ITEMS": 2300,  # Aim for 2300 raw items to guarantee >= 2000 after cleaning & dedup
+        "SCROLL_ATTEMPTS": 150,
+        "SCROLL_PAUSE_TIME": 2.5,
+        "MAX_NO_NEW_SCROLLS": 4,
     },
     "PATHS": {
         "RAW_DATA": ROOT_DIR / "data" / "raw",

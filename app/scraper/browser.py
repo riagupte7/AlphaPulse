@@ -7,6 +7,7 @@ conflicting with personal system browser locks or automating logins.
 """
 
 import time
+import random
 from pathlib import Path
 from typing import Optional
 from selenium import webdriver
@@ -138,7 +139,7 @@ def scroll_page(driver: webdriver.Chrome, scrolls: int = 3, pause_time: float = 
     for i in range(scrolls):
         try:
             driver.execute_script("window.scrollTo(0, document.body.scrollHeight);")
-            time.sleep(pause_time)
+            time.sleep(pause_time + random.uniform(0.2, 0.8))  # Randomized jitter to resist bot detection
             completed_scrolls += 1
         except Exception as err:
             logger.warning("Scroll step %d failed: %s", i + 1, str(err))

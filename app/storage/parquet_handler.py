@@ -5,8 +5,6 @@ Contains strictly underlying read and write logic utilizing atomic temporary sta
 files without mixing in high-level domain repository policies.
 """
 
-import os
-import shutil
 from pathlib import Path
 import pandas as pd
 from typing import Union
@@ -39,7 +37,11 @@ def write_parquet_atomic(df: pd.DataFrame, file_path: Union[str, Path], compress
     tmp_path = dest_path.with_name(dest_path.name + ".tmp")
     try:
         logger.debug("Writing DataFrame (%d rows) to staging parquet: %s", len(df), tmp_path)
-        df.to_parquet(tmp_path, index=False, compression=compression)
+        opt_df = df.copy()
+        for cat_col in ["query", "sentiment_label", "username", "author"]:
+            if cat_col in opt_df.columns and opt_df[cat_col].dtype == "object":
+                opt_df[cat_col] = opt_df[cat_col].astype("category")
+        opt_df.to_parquet(tmp_path, index=False, compression=compression)
         
         # Atomic file replacement
         if dest_path.exists():

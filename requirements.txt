@@ -17,8 +17,6 @@ plotly
 
 # Configuration & Utilities
 python-dotenv
-pydantic
-tqdm
 
 # Code Quality & Testing (Dev Dependencies)
 pytest

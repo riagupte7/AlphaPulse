@@ -6,7 +6,7 @@ and domain terms in discussion streams rather than evaluating sentiment polarity
 """
 
 import pandas as pd
-from typing import List, Any
+from typing import List
 from sklearn.feature_extraction.text import TfidfVectorizer
 
 from app.utils.logger import get_logger
@@ -26,7 +26,7 @@ def fit_tfidf_vectorizer(text_series: pd.Series, max_features: int = 500) -> Tfi
     
     Args:
         text_series: Pandas Series containing normalized discussion text.
-        max_features: Maximum vocabulary vocabulary matrix ceiling.
+        max_features: Maximum vocabulary matrix ceiling.
         
     Returns:
         Fitted TfidfVectorizer instance.
