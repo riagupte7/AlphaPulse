@@ -2,12 +2,11 @@
 Stateless charting module for AlphaPulse Streamlit UI.
 
 Provides clean module-level functions to render interactive Plotly trading visualizations
-without Java-style class wrappers.
+preserving the established dark trading theme aesthetics.
 """
 
 import pandas as pd
 import plotly.graph_objects as go
-import plotly.express as px
 from typing import Any
 
 # Premium dark trading palette configuration
@@ -26,12 +25,6 @@ def plot_sentiment_momentum(df: pd.DataFrame) -> go.Figure:
     """
     Build an interactive dual-axis chart comparing composite sentiment indices against
     discussion interaction volume across tracked stock queries.
-    
-    Args:
-        df: Scored analytical DataFrame.
-        
-    Returns:
-        Configured Plotly Graph Object figure.
     """
     if df is None or df.empty or "query" not in df.columns:
         fig = go.Figure()
@@ -39,7 +32,6 @@ def plot_sentiment_momentum(df: pd.DataFrame) -> go.Figure:
                           paper_bgcolor=PALETTE["BACKGROUND"], font=dict(color=PALETTE["TEXT"]))
         return fig
         
-    # Aggregate sentiment and interactions by query symbol
     grouped = df.groupby("query").agg(
         avg_sentiment=("composite_score", "mean"),
         total_interactions=("likes", "sum"),
@@ -48,7 +40,6 @@ def plot_sentiment_momentum(df: pd.DataFrame) -> go.Figure:
     
     fig = go.Figure()
     
-    # Primary bar trace: Discussion count volume
     fig.add_trace(go.Bar(
         x=grouped["query"],
         y=grouped["count"],
@@ -58,8 +49,7 @@ def plot_sentiment_momentum(df: pd.DataFrame) -> go.Figure:
         yaxis="y2"
     ))
     
-    # Secondary marker curve: Average composite sentiment index
-    colors = [PALETTE["BULLISH"] if s > 0.15 else PALETTE["BEARISH"] if s < -0.15 else PALETTE["NEUTRAL"] 
+    colors = [PALETTE["BULLISH"] if s > 0.08 else PALETTE["BEARISH"] if s < -0.08 else PALETTE["NEUTRAL"] 
               for s in grouped["avg_sentiment"]]
               
     fig.add_trace(go.Scatter(
@@ -100,13 +90,7 @@ def plot_sentiment_momentum(df: pd.DataFrame) -> go.Figure:
 
 def plot_volume_breakdown(df: pd.DataFrame) -> go.Figure:
     """
-    Render a themed donut percentage distribution chart of Bullish, Neutral, and Bearish chatter.
-    
-    Args:
-        df: Scored analytical DataFrame containing 'sentiment_label'.
-        
-    Returns:
-        Plotly Pie/Donut figure.
+    Render a themed donut percentage distribution chart of Bullish vs Bearish vs Neutral chatter.
     """
     if df is None or df.empty or "sentiment_label" not in df.columns:
         return go.Figure()
@@ -119,7 +103,7 @@ def plot_volume_breakdown(df: pd.DataFrame) -> go.Figure:
         "NEUTRAL": PALETTE["NEUTRAL"],
         "BEARISH": PALETTE["BEARISH"]
     }
-    marker_colors = [color_map.get(label, "#9E9E9E") for label in counts["Sentiment"]]
+    marker_colors = [color_map.get(str(label).upper(), "#9E9E9E") for label in counts["Sentiment"]]
     
     fig = go.Figure(data=[go.Pie(
         labels=counts["Sentiment"],
@@ -131,7 +115,7 @@ def plot_volume_breakdown(df: pd.DataFrame) -> go.Figure:
     )])
     
     fig.update_layout(
-        title="<b>Market Chatter Sentiment Breakdown</b>",
+        title="<b>Bullish vs Bearish Distribution</b>",
         paper_bgcolor=PALETTE["BACKGROUND"],
         plot_bgcolor=PALETTE["CARD_BG"],
         font=dict(color=PALETTE["TEXT"], family="Inter, sans-serif"),

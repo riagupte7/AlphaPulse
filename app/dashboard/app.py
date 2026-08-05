@@ -1,18 +1,25 @@
 """
 Main Streamlit Dashboard GUI application runtime for AlphaPulse.
 
-Loads persisted Parquet datasets from repository storage, coordinates reactive sidebar filters,
-and displays quantitative trading signals and charts with zero class wrapper overhead.
+Loads persisted datasets and signals from repository storage and coordinates presentation
+of headline Market Sentiment Index (MSI), stock rankings, trending keywords, charts, and live feed.
 """
 
 import streamlit as st
 import pandas as pd
 
 from app.storage.repository import load_data, load_signals
+from app.analysis.signal_generator import generate_market_sentiment_index, generate_stock_analytics
 from app.dashboard.charts import plot_sentiment_momentum, plot_volume_breakdown
-from app.dashboard.components import render_header, render_kpi_cards, render_data_table
+from app.dashboard.components import (
+    render_header,
+    render_market_sentiment_index_widget,
+    render_stock_rankings,
+    render_kpi_cards,
+    render_trending_keywords,
+    render_data_table,
+)
 
-# Enforce professional wide screen browser rendering
 st.set_page_config(
     page_title="AlphaPulse | Live Market Intelligence",
     page_icon="⚡",
@@ -54,12 +61,9 @@ def main():
             get_cached_signals.clear()
             st.rerun()
             
-        st.caption("AlphaPulse Quantitative Engineering Platform v0.1.0")
+        st.caption("AlphaPulse Quantitative Engineering Platform v0.2.0")
         
-    # Load core data and signals
     signals = get_cached_signals()
-    
-    # Filter dataset based on sidebar query selector
     filtered_df = df.copy() if not df.empty else pd.DataFrame()
     filtered_signals = signals
     
@@ -67,11 +71,23 @@ def main():
         filtered_df = df[df["query"] == selected_query].reset_index(drop=True)
         filtered_signals = [sig for sig in signals if sig.get("ticker") == selected_query]
         
-    # Section 1: Top KPI Scorecards (Bullish/Neutral/Bearish with confidence percentage)
+    # Section 1: Headline Market Sentiment Index (MSI) & Mood
+    msi_data = generate_market_sentiment_index(filtered_df)
+    render_market_sentiment_index_widget(msi_data)
+    
+    # Section 2: Stock-Level Aggregation (Top Bullish / Bearish Rankings)
+    stock_analytics = generate_stock_analytics(filtered_df)
+    render_stock_rankings(stock_analytics)
+    st.markdown("---")
+    
+    # Section 3: Recent Trading Signals & Statistical Confidence
     render_kpi_cards(filtered_signals)
     st.markdown("---")
     
-    # Section 2: Interactive Dual-Axis Chart & Donut Distribution
+    # Section 4: Trending Keywords Tag Cloud
+    render_trending_keywords(filtered_df)
+    
+    # Section 5: Interactive Dual-Axis Momentum & Bullish vs Bearish Distribution Chart
     col1, col2 = st.columns([3, 2])
     with col1:
         fig_traj = plot_sentiment_momentum(filtered_df)
@@ -82,7 +98,7 @@ def main():
         
     st.markdown("---")
     
-    # Section 3: Detailed Discussion Table & TF-IDF Keywords
+    # Section 6: Live Tweet Feed & Detailed Discussion Table
     render_data_table(filtered_df)
 
 
